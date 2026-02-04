@@ -1,0 +1,118 @@
+/* [project]/src/styles/layout.css [app-client] (css) */
+.main-layout {
+  min-height: 100vh;
+  display: flex;
+}
+
+.content-wrapper {
+  max-width: var(--content-max-width);
+  padding: var(--spacing-xl);
+  gap: var(--spacing-xl);
+  flex-direction: column;
+  flex: 1;
+  margin: 0 auto;
+  display: flex;
+}
+
+.dashboard-grid {
+  gap: var(--spacing-lg);
+  grid-template-columns: repeat(12, 1fr);
+  display: grid;
+}
+
+.col-12 {
+  grid-column: span 12;
+}
+
+.col-8 {
+  grid-column: span 8;
+}
+
+.col-6 {
+  grid-column: span 6;
+}
+
+.col-4 {
+  grid-column: span 4;
+}
+
+.flex-center {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.flex-between {
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.section-card {
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  -webkit-backdrop-filter: var(--glass-blur-forensic);
+  backdrop-filter: var(--glass-blur-forensic);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-forensic);
+  border-radius: var(--radius-forensic);
+  padding: var(--spacing-xl);
+  transition: all .5s cubic-bezier(.4, 0, .2, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--border-glass-bright);
+  background: var(--bg-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -20px #00000080;
+}
+
+.glass-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.glass-table th {
+  text-align: left;
+  padding: var(--spacing-md);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  border-bottom: 1px solid var(--border-glass);
+  font-size: .7rem;
+  font-weight: 800;
+}
+
+.glass-table td {
+  padding: var(--spacing-lg) var(--spacing-md);
+  border-bottom: 1px solid var(--border-glass);
+  color: var(--text-main);
+  transition: all .3s;
+}
+
+.glass-table tr:hover td {
+  background: #ffffff05;
+}
+
+.animate-in {
+  animation: .4s cubic-bezier(.16, 1, .3, 1) fadeIn;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*# sourceMappingURL=src_styles_layout_css_bad6b30c._.single.css.map*/

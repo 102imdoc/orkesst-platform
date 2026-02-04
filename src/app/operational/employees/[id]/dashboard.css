@@ -1,0 +1,43 @@
+
+.cockpit-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-xl);
+    background: transparent;
+    color: var(--text-main);
+    max-width: 1700px;
+    margin: 0 auto;
+}
+
+/* Dashboard Layout Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    gap: var(--spacing-xl);
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Layout Animation */
+.cockpit-wrapper {
+    animation: content-fade-in 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes content-fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom GHE Badge Hover */
+.badge-ghe {
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.badge-ghe:hover {
+    transform: scale(1.05) rotate(1deg);
+    border-color: var(--secondary);
+}

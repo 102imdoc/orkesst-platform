@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///Users/mimaejack/Antigrafity/Apta%20All%20in%20One/src/app/colaborador/layout.tsx"],"sourcesContent":["\n\nexport default function ColaboradorLayout({\n  children,\n}: {\n  children: React.ReactNode\n}) {\n  return (\n    <div className=\"colaborador-root\" style={{ background: '#0a0a0a', minHeight: '100vh' }}>\n      {children}\n    </div>\n  )\n}\n"],"names":[],"mappings":";;;;;;AAEe,SAAS,kBAAkB,EACxC,QAAQ,EAGT;IACC,qBACE,8OAAC;QAAI,WAAU;QAAmB,OAAO;YAAE,YAAY;YAAW,WAAW;QAAQ;kBAClF;;;;;;AAGP"}}]
+}

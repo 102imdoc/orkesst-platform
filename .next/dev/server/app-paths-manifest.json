@@ -1,0 +1,23 @@
+{
+  "/api/auth/me/route": "app/api/auth/me/route.js",
+  "/api/operational/companies/[id]/risk-forecast/route": "app/api/operational/companies/[id]/risk-forecast/route.js",
+  "/api/operational/scenarios/route": "app/api/operational/scenarios/route.js",
+  "/demo/aso-vencido/page": "app/demo/aso-vencido/page.js",
+  "/demo/auditoria/page": "app/demo/auditoria/page.js",
+  "/demo/clinic/page": "app/demo/clinic/page.js",
+  "/demo/company/page": "app/demo/company/page.js",
+  "/demo/employee/page": "app/demo/employee/page.js",
+  "/demo/epi-correcao/page": "app/demo/epi-correcao/page.js",
+  "/demo/epi-falha/page": "app/demo/epi-falha/page.js",
+  "/demo/epi-mitigando/page": "app/demo/epi-mitigando/page.js",
+  "/demo/exame-complementar/page": "app/demo/exame-complementar/page.js",
+  "/demo/executivo/page": "app/demo/executivo/page.js",
+  "/demo/finops/page": "app/demo/finops/page.js",
+  "/demo/impacto-financeiro/page": "app/demo/impacto-financeiro/page.js",
+  "/demo/ppp/page": "app/demo/ppp/page.js",
+  "/demo/risco-novo/page": "app/demo/risco-novo/page.js",
+  "/demo/riscos-futuros/page": "app/demo/riscos-futuros/page.js",
+  "/landing/page": "app/landing/page.js",
+  "/login/page": "app/login/page.js",
+  "/page": "app/page.js"
+}

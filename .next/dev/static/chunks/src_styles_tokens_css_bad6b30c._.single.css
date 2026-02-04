@@ -1,0 +1,51 @@
+/* [project]/src/styles/tokens.css [app-client] (css) */
+:root {
+  --color-base-dark: 230 25% 3%;
+  --color-card-dark: 230 25% 6%;
+  --primary-h: 230;
+  --primary-s: 90%;
+  --primary-l: 55%;
+  --secondary-h: 280;
+  --secondary-s: 80%;
+  --secondary-l: 60%;
+  --bg-main: hsl(var(--color-base-dark));
+  --bg-card: #0f1119b3;
+  --bg-hover: #1d203080;
+  --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+  --primary-glow: hsla(var(--primary-h), var(--primary-s), var(--primary-l), .15);
+  --secondary: hsl(var(--secondary-h), var(--secondary-s), var(--secondary-l));
+  --secondary-glow: hsla(var(--secondary-h), var(--secondary-s), var(--secondary-l), .15);
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #f87171;
+  --info: #38bdf8;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #475569;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --grad-royal: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  --grad-dark: linear-gradient(180deg, #1e293b00 0%, #0f172acc 100%);
+  --grad-surface: linear-gradient(135deg, #ffffff0d 0%, #fff0 100%);
+  --glass-blur: blur(20px);
+  --glass-blur-heavy: blur(60px);
+  --border-glass: #ffffff0d;
+  --border-glass-bright: #ffffff1a;
+  --shadow-premium: 0 20px 50px -15px #000c;
+  --shadow-glow-blue: 0 0 40px #3b82f633;
+  --shadow-glow-purple: 0 0 40px #8b5cf633;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 64px;
+  --sidebar-width: 290px;
+  --topbar-height: 80px;
+}
+
+/*# sourceMappingURL=src_styles_tokens_css_bad6b30c._.single.css.map*/

@@ -1,0 +1,93 @@
+/* [project]/src/app/colaborador/portal.css [app-client] (css) */
+.portal-container {
+  color: #fff;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Inter, sans-serif;
+}
+
+.portal-header {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  display: flex;
+}
+
+.user-badge {
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+
+.user-avatar {
+  background: var(--primary);
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  font-weight: 900;
+  display: flex;
+}
+
+.status-card {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: #ffffff0d;
+  border: 1px solid #ffffff1a;
+  border-radius: 24px;
+  margin-bottom: 20px;
+  padding: 24px;
+}
+
+.compliance-status {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  display: flex;
+}
+
+.status-dot {
+  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+}
+
+.status-dot.ok {
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.action-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  display: grid;
+}
+
+.action-card {
+  text-align: center;
+  cursor: pointer;
+  background: #ffffff08;
+  border: 1px solid #ffffff0d;
+  border-radius: 20px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  transition: all .2s;
+  display: flex;
+}
+
+.action-card:hover {
+  background: #ffffff14;
+  transform: translateY(-4px);
+}
+
+.action-card span {
+  color: var(--text-dim);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+/*# sourceMappingURL=src_app_colaborador_portal_8b9ee17f.css.map*/

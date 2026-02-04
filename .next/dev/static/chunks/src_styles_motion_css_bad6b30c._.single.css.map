@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/src/styles/motion.css"],"sourcesContent":["/* \n  🎬 MOTION SYSTEM - ORKESST ALL IN ONE\n  Fluid transitions and micro-interactions\n*/\n\n.animate-scale-in {\n  animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.animate-slide-up {\n  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.hover-lift {\n  transition: transform 0.2s ease, box-shadow 0.2s ease;\n}\n\n.hover-lift:hover {\n  transform: translateY(-4px);\n  box-shadow: var(--shadow-premium);\n}\n\n@keyframes scaleIn {\n  from { opacity: 0; transform: scale(0.95); }\n  to { opacity: 1; transform: scale(1); }\n}\n\n@keyframes slideUp {\n  from { opacity: 0; transform: translateY(20px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n/* Tab Transition */\n.tab-content-enter {\n  animation: fadeIn 0.3s ease-out;\n}\n"],"names":[],"mappings":"AAKA;;;;AAIA;;;;AAIA;;;;AAIA;;;;;AAKA;;;;;;;;;;;;AAKA;;;;;;;;;;;;AAMA"}}]
+}

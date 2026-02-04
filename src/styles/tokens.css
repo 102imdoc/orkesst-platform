@@ -1,0 +1,71 @@
+/* 
+  🎨 DESIGN TOKENS - ORKESST ALL IN ONE
+  Governance for a Premium SST Experience
+*/
+
+:root {
+  /* 1. Core Palette (Deeper, More Vibrant Orkesst HSL) */
+  --color-base-dark: 230 25% 3%;      /* Deep Midnight */
+  --color-card-dark: 230 25% 6%;
+  
+  --primary-h: 230;                 /* Electric Royal Blue */
+  --primary-s: 90%;
+  --primary-l: 55%;
+  
+  --secondary-h: 280;               /* Forensic Violet */
+  --secondary-s: 80%;
+  --secondary-l: 60%;
+
+  /* 2. Semantic Colors */
+  --bg-main: hsl(var(--color-base-dark));
+  --bg-card: hsla(230, 25%, 8%, 0.7);
+  --bg-hover: hsla(230, 25%, 15%, 0.5);
+
+  --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+  --primary-glow: hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.15);
+  --secondary: hsl(var(--secondary-h), var(--secondary-s), var(--secondary-l));
+  --secondary-glow: hsla(var(--secondary-h), var(--secondary-s), var(--secondary-l), 0.15);
+  
+  --success: #34d399;               /* Emerald */
+  --warning: #fbbf24;               /* Amber */
+  --error: #f87171;                 /* Coral Red */
+  --info: #38bdf8;                  /* Sky Blue */
+
+  /* 3. Typography & Gradients */
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #475569;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Forensic Gradients */
+  --grad-royal: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  --grad-dark: linear-gradient(180deg, rgba(30, 41, 59, 0) 0%, rgba(15, 23, 42, 0.8) 100%);
+  --grad-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+
+  /* 4. High-Fidelity Glassmorphism */
+  --glass-blur: blur(20px);
+  --glass-blur-heavy: blur(60px);
+  --border-glass: rgba(255, 255, 255, 0.05);
+  --border-glass-bright: rgba(255, 255, 255, 0.1);
+  --shadow-premium: 0 20px 50px -15px rgba(0, 0, 0, 0.8);
+  --shadow-glow-blue: 0 0 40px rgba(59, 130, 246, 0.2);
+  --shadow-glow-purple: 0 0 40px rgba(139, 92, 246, 0.2);
+
+  /* 5. Precision Radius & Grid */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 64px;
+
+  /* 6. Layout */
+  --sidebar-width: 290px;
+  --topbar-height: 80px;
+}

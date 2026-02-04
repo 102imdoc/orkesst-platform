@@ -1,0 +1,3 @@
+{
+  "/api/operational/companies/[id]/risk-forecast/route": "app/api/operational/companies/[id]/risk-forecast/route.js"
+}

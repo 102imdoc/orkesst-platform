@@ -1,0 +1,3 @@
+{
+  "/audit/dossier/[eventId]/page": "app/audit/dossier/[eventId]/page.js"
+}

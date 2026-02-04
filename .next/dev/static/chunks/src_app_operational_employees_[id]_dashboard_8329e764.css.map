@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["file:///Users/mimaejack/Antigrafity/Apta%20All%20in%20One/src/app/operational/employees/%5Bid%5D/dashboard.css"],"sourcesContent":["\n.cockpit-container {\n    display: flex;\n    flex-direction: column;\n    gap: var(--spacing-xl);\n    padding: var(--spacing-xl);\n    background: transparent;\n    color: var(--text-main);\n    max-width: 1700px;\n    margin: 0 auto;\n}\n\n/* Dashboard Layout Grid */\n.dashboard-grid {\n    display: grid;\n    grid-template-columns: 8fr 4fr;\n    gap: var(--spacing-xl);\n}\n\n@media (max-width: 1200px) {\n    .dashboard-grid {\n        grid-template-columns: 1fr;\n    }\n}\n\n/* Layout Animation */\n.cockpit-wrapper {\n    animation: content-fade-in 0.8s cubic-bezier(0.4, 0, 0.2, 1);\n}\n\n@keyframes content-fade-in {\n    from { opacity: 0; transform: translateY(10px); }\n    to { opacity: 1; transform: translateY(0); }\n}\n\n/* Custom GHE Badge Hover */\n.badge-ghe {\n    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);\n}\n.badge-ghe:hover {\n    transform: scale(1.05) rotate(1deg);\n    border-color: var(--secondary);\n}\n"],"names":[],"mappings":"AACA;;;;;;;;;;;AAYA;;;;;;AAMA;EACI;;;;;AAMJ;;;;AAIA;;;;;;;;;;;;AAMA;;;;AAGA"}}]
+}

@@ -1,0 +1,1010 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- ENUMS ---
+
+enum ContratoStatus {
+  DRAFT
+  ACTIVE
+  SUSPENDED
+  CANCELED
+}
+
+enum InvoiceStatus {
+  DRAFT
+  OPEN
+  EXTERNAL_PENDING
+  PAID
+  PAID_PARTIAL
+  OVERDUE
+  CANCELED
+}
+
+enum ConsumptionEventStatus {
+  AUTHORIZED
+  REJECTED
+  PENDING_BILLING
+  LOCKED
+  BILLED
+}
+
+enum AuditCategory {
+  FINANCIAL
+  OPERATIONAL
+  SECURITY
+  TECHNICAL
+}
+
+enum AlertSeverity {
+  INFO
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum CreditNoteStatus {
+  ACTIVE
+  APPLIED
+  EXPIRED
+}
+
+enum ExamExecutionStatus {
+  PENDING
+  CONDUCTED
+  COMPLETED
+  CANCELLED
+}
+
+enum ServiceType {
+  ASO
+  EXAM
+  SST_DOC
+  ESOCIAL_EVENT
+  IA_SERVICE
+  CONSULTANCY
+  TRAINING
+  OTHER
+}
+
+enum BillingUnit {
+  EVENT
+  MONTHLY
+  LIFE
+  PROJECT
+  PAGE
+  ANALYSIS
+}
+
+enum TenantType {
+  SUBSCRIPTION_CLINIC
+  SUBSCRIPTION_IN_HOUSE
+}
+
+enum MembershipRole {
+  // Level 0: Orkesst Platform
+  ORKESST_ADMIN
+  ORKESST_SUPPORT
+  ORKESST_AUDITOR
+
+  // Level 1: Tenant (Assinante)
+  TENANT_OWNER
+  TENANT_ADMIN
+  TENANT_TECHNICIAN
+  TENANT_MEDIC
+  TENANT_FINANCE
+  TENANT_VIEWER
+
+  // Level 2: Client Company
+  CLIENT_ADMIN
+  CLIENT_RH
+  CLIENT_SESMT
+  CLIENT_MANAGER
+  CLIENT_VIEWER
+
+  // Level 3: Employee (App Access)
+  EMPLOYEE_SELF
+  EMPLOYEE_REPORTER
+  EMPLOYEE_HEALTH
+}
+
+enum ScopeLevel {
+  TENANT
+  COMPANY
+  UNIT
+}
+
+// --- IDENTITY & ACCESS MODELS ---
+
+model User {
+  id               String             @id @default(uuid())
+  email            String             @unique
+  name             String
+  passwordHash     String?            // Null if sso
+  memberships      TenantMembership[]
+  
+  employeeId       String?            @unique // Link if the user is also an employee (Level 3 profile)
+  
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+}
+
+model Tenant {
+  id               String             @id @default(uuid())
+  name             String
+  type             TenantType         @default(SUBSCRIPTION_CLINIC)
+  
+  // Relations
+  memberships      TenantMembership[]
+  empresasClientes EmpresaCliente[]
+  
+  status           String             @default("ACTIVE")
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+}
+
+model TenantMembership {
+  id               String             @id @default(uuid())
+  userId           String
+  user             User               @relation(fields: [userId], references: [id])
+  tenantId         String
+  tenant           Tenant             @relation(fields: [tenantId], references: [id])
+  
+  role             MembershipRole     @default(TENANT_VIEWER)
+  
+  // Granular access boundaries
+  scopes           PermissionScope[]
+
+  @@unique([userId, tenantId])
+}
+
+model PermissionScope {
+  id                 String           @id @default(uuid())
+  membershipId       String
+  membership         TenantMembership @relation(fields: [membershipId], references: [id])
+  
+  level              ScopeLevel       @default(COMPANY)
+  
+  // Specific targets (null means all within parent)
+  empresaClienteId   String?
+  unidadeId          String?
+}
+
+// --- DOMAIN MODELS ---
+
+model EmpresaCliente {
+  id                 String          @id @default(uuid())
+  tenantId           String          // Level 1 ownership
+  tenant             Tenant          @relation(fields: [tenantId], references: [id])
+  name               String
+  externalCustomerId String?         // ID in ASAAS
+  unidades           Unidade[]
+  contracts          Contrato[]
+  billingPolicy      BillingPolicy?
+  domainSignals      DomainSignal[]
+  alerts             Alert[]
+  copilotInteractions CopilotInteraction[]
+  structureSnapshots StructureSnapshot[]
+  employees          Employee[]
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+}
+
+model BillingPolicy {
+  id                String         @id @default(uuid())
+  empresaClienteId  String         @unique
+  empresaCliente    EmpresaCliente @relation(fields: [empresaClienteId], references: [id])
+  toleranceDays     Int            @default(5)
+  autoSuspend       Boolean        @default(true)
+  suspensionScope   String         @default("TOTAL") // TOTAL, PARTIAL_POST_PAID, READ_ONLY
+  notifyBeforeDays  Int            @default(2)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+}
+
+model Contrato {
+  id               String            @id @default(uuid())
+  empresaClienteId String
+  empresaCliente   EmpresaCliente    @relation(fields: [empresaClienteId], references: [id])
+  name             String
+  status           ContratoStatus    @default(DRAFT)
+  currentVersionId String?
+  versions         ContratoVersion[]
+  invoices         Invoice[]
+  aiQuotas         AIQuota[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+}
+
+model ContratoVersion {
+  id                String              @id @default(uuid())
+  contratoId        String
+  contrato          Contrato            @relation(fields: [contratoId], references: [id])
+  versionNumber     Int
+  billingCycleDay   Int                 @default(10)
+  totalFinancialLimit Decimal           @db.Decimal(15, 2)
+  services          ServicoContratado[]
+  consumptionEvents ConsumptionEvent[]
+  aiConsumptionEvents AIConsumptionEvent[]
+  planType          PlanType            @default(ESSENTIAL)
+  readjustmentDate  DateTime?
+  aiEnabled         Boolean             @default(true)
+  copilotEnabled    Boolean             @default(true)
+  termAcceptanceId  String?             @unique
+  termAcceptance    TermAcceptance?     @relation(fields: [termAcceptanceId], references: [id])
+  validFrom         DateTime            @default(now())
+  validTo           DateTime?
+  createdAt         DateTime            @default(now())
+}
+
+model TermAcceptance {
+  id              String   @id @default(uuid())
+  userId          String
+  empresaClienteId String
+  termVersion     String   // e.g., "v1.0-legal-ready"
+  policyVersion   String   // e.g., "v1.0-ai-policy"
+  acceptedAt      DateTime @default(now())
+  ipAddress       String?
+  userAgent       String?
+  contracts       ContratoVersion[]
+  createdAt       DateTime @default(now())
+}
+
+enum PlanType {
+  ESSENTIAL
+  PROFESSIONAL
+  ENTERPRISE
+}
+
+model ServicoContratado {
+  id                String                   @id @default(uuid())
+  contratoVersionId String
+  contratoVersion   ContratoVersion          @relation(fields: [contratoVersionId], references: [id])
+  servicoCatalogoId String                   // Link to Clinic Menu
+  servicoCatalogo   ServicoCatalogo          @relation(fields: [servicoCatalogoId], references: [id])
+  name              String
+  billingType       String                   // FIXED, UNITARY, VARIABLE
+  status            String                   @default("ACTIVE") // ACTIVE, SUSPENDED
+  currentVersionId  String?
+  versions          ServicoContratadoVersion[]
+  consumptionEvents ConsumptionEvent[]
+  createdAt         DateTime                 @default(now())
+}
+
+model ServicoContratadoVersion {
+  id                  String            @id @default(uuid())
+  servicoContratadoId String
+  servicoContratado   ServicoContratado @relation(fields: [servicoContratadoId], references: [id])
+  unitPrice           Decimal           @db.Decimal(10, 2)
+  fixedPeriodicPrice  Decimal           @db.Decimal(10, 2)
+  metadata            Json?             // E.g., quotas, specific rules
+  billingRuleId      String?
+  validFrom           DateTime          @default(now())
+  validTo             DateTime?
+  createdAt           DateTime          @default(now())
+}
+
+model ConsumptionEvent {
+  id                  String                 @id @default(uuid())
+  contratoVersionId   String
+  contratoVersion     ContratoVersion        @relation(fields: [contratoVersionId], references: [id])
+  servicoContratadoId String
+  servicoContratado   ServicoContratado      @relation(fields: [servicoContratadoId], references: [id])
+  status              ConsumptionEventStatus @default(AUTHORIZED)
+  operationalOccurredAt DateTime             @default(now())
+  externalRefId       String?                @unique // For idempotency (C5)
+  capturedPrice       Decimal?               @db.Decimal(10, 2)
+  invoiceItemId       String?
+  invoiceItem         InvoiceItem?           @relation(fields: [invoiceItemId], references: [id])
+  auditReason         String?
+  auditAuthorId       String?
+  metadata            Json?                  // For historical reconstruction, e.g., snapshot of lives
+  createdAt           DateTime               @default(now())
+
+  @@index([externalRefId])
+}
+
+model Invoice {
+  id               String           @id @default(uuid())
+  contratoId       String
+  contrato         Contrato         @relation(fields: [contratoId], references: [id])
+  externalId       String?          // ID in ASAAS (legacy field, will use ExternalInvoice model instead)
+  externalInvoice  ExternalInvoice?
+  payments         InvoicePayment[]
+  creditNotes      CreditNote[]     @relation("SourceInvoice")
+  appliedCreditNotes CreditNote[]   @relation("AppliedInvoice")
+  status           InvoiceStatus    @default(DRAFT)
+  competenceMonth  Int
+  competenceYear   Int
+  dueDate          DateTime
+  totalAmount      Decimal          @db.Decimal(10, 2)
+  items            InvoiceItem[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+}
+
+model CreditNote {
+  id               String           @id @default(uuid())
+  invoiceId        String           // Fatura de origem (onde o problema aconteceu)
+  sourceInvoice    Invoice          @relation("SourceInvoice", fields: [invoiceId], references: [id])
+  amount           Decimal          @db.Decimal(10, 2)
+  reasonCode       String           // OPERATIONAL_ERROR, COURTESY, RENEGOTIATION
+  description      String?
+  issuedById       String
+  status           CreditNoteStatus @default(ACTIVE)
+  appliedInvoiceId String?          // Fatura onde o crédito foi aplicado
+  appliedInvoice   Invoice?         @relation("AppliedInvoice", fields: [appliedInvoiceId], references: [id])
+  rawContext       Json?            // Snapshot de auditoria
+  issuedAt         DateTime         @default(now())
+  createdAt        DateTime         @default(now())
+}
+
+model InvoiceItem {
+  id               String           @id @default(uuid())
+  invoiceId        String
+  invoice          Invoice          @relation(fields: [invoiceId], references: [id])
+  description      String
+  amount           Decimal          @db.Decimal(10, 2)
+  consumptionEvents ConsumptionEvent[]
+  createdAt        DateTime         @default(now())
+}
+
+model InvoicePayment {
+  id                String   @id @default(uuid())
+  invoiceId         String
+  invoice           Invoice  @relation(fields: [invoiceId], references: [id])
+  amount            Decimal  @db.Decimal(10, 2)
+  method            String   // BOLETO, CREDIT_CARD, PIX
+  externalReference String?  // ID do pagamento no ASAAS
+  paidAt            DateTime
+  provider          String   @default("ASAAS")
+  metadata          Json?    // Detalhes técnicos do recebimento (C5)
+  createdAt         DateTime @default(now())
+}
+
+model ExternalInvoice {
+  id               String   @id @default(uuid())
+  invoiceId        String   @unique
+  invoice          Invoice  @relation(fields: [invoiceId], references: [id])
+  provider         String   @default("ASAAS")
+  externalId       String   @unique
+  externalStatus   String
+  amountExpected   Decimal  @db.Decimal(10, 2)
+  amountReceived   Decimal? @db.Decimal(10, 2)
+  paymentMethod    String?
+  rawPayload       Json
+  lastSyncAt       DateTime @default(now())
+  createdAt        DateTime @default(now())
+}
+
+model WebhookEventLog {
+  id              String   @id @default(uuid())
+  provider        String   // e.g., "ASAAS"
+  externalEventId String   @unique // O ID do evento no gateway
+  eventType       String   // e.g., "PAYMENT_RECEIVED"
+  payload         Json     // O payload bruto recebido
+  status          String   @default("PENDING") // PENDING, PROCESSED, FAILED, IGNORED
+  error           String?  // Erro se falhar
+  processedAt     DateTime?
+  createdAt       DateTime @default(now())
+}
+
+model AuditLog {
+  id          String        @id @default(uuid())
+  authorId    String        // User UUID or "system"
+  category    AuditCategory @default(TECHNICAL)
+  action      String        // e.g., "MIGRATION", "STATUS_CHANGE", "PAYMENT_RECEIVED"
+  entityType  String        // e.g., "Invoice", "Contrato", "ConsumptionEvent"
+  entityId    String
+  reason      String?
+  previousState Json?
+  nextState     Json?
+  metadata      Json?       // Technical snapshots for Forensic Auditor (P34)
+  createdAt     DateTime    @default(now())
+}
+
+model DomainSignal {
+  id              String   @id @default(uuid())
+  type            String   // e.g., "INVOICE_OVERDUE", "SUSPENDED", "QUOTA_THRESHOLD"
+  severity        AlertSeverity @default(INFO)
+  empresaClienteId String
+  empresaCliente  EmpresaCliente @relation(fields: [empresaClienteId], references: [id])
+  entityId        String?  // ID da entidade afetada (Invoice, Contrato, etc)
+  entityType      String?  // Invoice, Contrato, Payment
+  context         Json?    // Resumo dos dados para o sinal
+  occurredAt      DateTime @default(now())
+  createdAt       DateTime @default(now())
+}
+
+model Alert {
+  id              String   @id @default(uuid())
+  empresaClienteId String
+  empresaCliente  EmpresaCliente @relation(fields: [empresaClienteId], references: [id])
+  title           String
+  message         String
+  suggestedAction String?
+  severity        AlertSeverity @default(MEDIUM)
+  isRead          Boolean  @default(false)
+  metadata        Json?    // Contexto técnico adicional
+  createdAt       DateTime @default(now())
+  readAt          DateTime?
+}
+
+// --- AI GOVERNANCE MODELS ---
+
+enum AIUsageRiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model AIUsageType {
+  id              String           @id @default(uuid())
+  name            String           // e.g., "analysis_low", "processing_high"
+  description     String?
+  riskLevel       AIUsageRiskLevel @default(LOW)
+  canBeAutomated  Boolean          @default(false)
+  requiresApproval Boolean         @default(false)
+  costModels      AIUsageCostModel[]
+  consumptionEvents AIConsumptionEvent[]
+  quotas          AIQuota[]
+  createdAt       DateTime         @default(now())
+}
+
+model AIUsageCostModel {
+  id              String      @id @default(uuid())
+  aiUsageTypeId   String
+  aiUsageType     AIUsageType @relation(fields: [aiUsageTypeId], references: [id])
+  unitCost        Decimal     @db.Decimal(15, 6)
+  costUnit        String      // "TOKEN", "DOCUMENT", "OPERATION"
+  marginFactor    Decimal     @default(1.2) @db.Decimal(5, 2)
+  version         Int
+  isActive        Boolean     @default(true)
+  validFrom       DateTime    @default(now())
+  validTo         DateTime?
+  createdAt       DateTime    @default(now())
+}
+
+model AIConsumptionEvent {
+  id                String       @id @default(uuid())
+  aiUsageTypeId     String
+  aiUsageType       AIUsageType  @relation(fields: [aiUsageTypeId], references: [id])
+  contratoVersionId String
+  contratoVersion   ContratoVersion @relation(fields: [contratoVersionId], references: [id])
+  authorId          String       // User UUID or AI Agent ID
+  isAutomated       Boolean      @default(false)
+  context           Json?        // entityType, entityId, module
+  estimatedCost     Decimal      @db.Decimal(15, 6)
+  capturedCost      Decimal      @db.Decimal(15, 6)
+  costModelVersion  Int
+  status            String       @default("AUTHORIZED") // AUTHORIZED, EXECUTED, FAILED, VOIDED
+  copilotInteraction CopilotInteraction?
+  occurredAt        DateTime     @default(now())
+  createdAt         DateTime     @default(now())
+}
+
+model AIQuota {
+  id              String      @id @default(uuid())
+  contratoId      String
+  contrato        Contrato    @relation(fields: [contratoId], references: [id])
+  aiUsageTypeId   String
+  aiUsageType     AIUsageType @relation(fields: [aiUsageTypeId], references: [id])
+  monthlyLimit    Int         // e.g., 100 uses per month
+  currentMonth    Int         // 1-12
+  currentYear     Int
+  used            Int         @default(0)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@unique([contratoId, aiUsageTypeId, currentYear, currentMonth])
+}
+
+model CopilotInteraction {
+  id              String   @id @default(uuid())
+  empresaClienteId String
+  empresaCliente  EmpresaCliente @relation(fields: [empresaClienteId], references: [id])
+  userId          String
+  question        String
+  answer          String
+  dataUsed        Json?    // Snapshot or references to data used
+  interactionType String   // EXPLANATION, ANALYSIS, SIMULATION, SUGGESTION, ALERT
+  scope           String   // FINANCIAL, CONTRACTS, CONSUMPTION, AUDIT
+  logicVersion    String   // Version of the copilot engine
+  aiUsageEventId  String?  @unique
+  aiUsageEvent    AIConsumptionEvent? @relation(fields: [aiUsageEventId], references: [id])
+  metadata        Json?
+  createdAt       DateTime @default(now())
+}
+
+model ServicoCatalogo {
+  id                String          @id @default(uuid())
+  name              String
+  internalCode      String?         @unique
+  description       String?
+  type              ServiceType     @default(OTHER)
+  
+  // Operational Behavior (DNA)
+  requiresEmployee      Boolean     @default(true)
+  requiresStructure     Boolean     @default(false)
+  isBatchEnabled        Boolean     @default(false)
+  generatesDocument     Boolean     @default(false)
+  requiresFormalConclusion Boolean   @default(true)
+  
+  // Financial Behavior (Potential)
+  generatesConsumption  Boolean     @default(true)
+  billingModel          String      @default("UNITARY") // UNITARY, RECURRENT, PER_LIFE, PROJECT
+  logicUnit             BillingUnit @default(EVENT)
+  
+  // Governance
+  status                String      @default("ACTIVE") // ACTIVE, DRAFT, SUSPENDED
+  requiresPriorAuth     Boolean     @default(false)
+  criticality           Int         @default(1) // 1: Low, 5: Critical
+  
+  // Reference Cost (Internal only, not final price)
+  basePrice             Decimal     @default(0) @db.Decimal(10, 2)
+  estimatedMargin       Decimal     @default(0.2) @db.Decimal(5, 2)
+  
+  servicesContratados   ServicoContratado[]
+  servicosAplicados     ServicoAplicado[]
+  eventConsumptions     EventConsumption[]
+  
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+}
+
+// --- SST HIERARCHY MODELS (OP-2) ---
+
+model Unidade {
+  id               String         @id @default(uuid())
+  empresaClienteId String
+  empresaCliente   EmpresaCliente @relation(fields: [empresaClienteId], references: [id])
+  name             String
+  externalId       String?        // Identificador fiscal/legado
+  address          String?
+  cnpj             String?
+  setores          Setor[]
+  ghes             GHE[]
+  status           String         @default("ACTIVE") // ACTIVE, INACTIVE (Soft Delete)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model Setor {
+  id               String         @id @default(uuid())
+  unidadeId        String
+  unidade          Unidade        @relation(fields: [unidadeId], references: [id])
+  name             String
+  description      String?
+  postosTrabalho   PostoTrabalho[]
+  
+  gheCompositions  GHEComposition[]
+  riscos           RiskExposure[]
+  
+  status           String         @default("ACTIVE")
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model PostoTrabalho {
+  id               String         @id @default(uuid())
+  setorId          String
+  setor            Setor          @relation(fields: [setorId], references: [id])
+  name             String
+  description      String?
+  
+  // NR-17 / Environment (Optional metadata)
+  floorType        String?
+  lighting         String?
+  ventilation      String?
+  
+  // JSON Blobs for extensibility (Activities, Machines NR-12)
+  activities       Json?
+  machines         Json?
+  
+  riscos           RiskExposure[]
+  
+  cargos           Cargo[]
+  gheCompositions  GHEComposition[]
+  status           String         @default("ACTIVE")
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model Cargo {
+  id               String         @id @default(uuid())
+  postoTrabalhoId  String
+  postoTrabalho    PostoTrabalho  @relation(fields: [postoTrabalhoId], references: [id])
+  name             String
+  description      String?
+  cbo              String?        // Classificação Brasileira de Ocupações
+  
+  gheCompositions  GHEComposition[]
+  riscos           RiskExposure[]
+  status           String         @default("ACTIVE")
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model StructureSnapshot {
+  id               String         @id @default(uuid())
+  empresaClienteId String
+  empresaCliente   EmpresaCliente @relation(fields: [empresaClienteId], references: [id])
+  versionLabel     String         // e.g., "PGR 2026.1"
+  snapshotData     Json           // Hierarquia completa serializada
+  reason           String?        // Motivo do snapshot (Ex: Mudança de Risco)
+  authorId         String
+  createdAt        DateTime       @default(now())
+}
+
+// --- SST INTELLIGENCE MODELS (OP-3) ---
+
+model GHE {
+  id               String         @id @default(uuid())
+  unidadeId        String
+  unidade          Unidade        @relation(fields: [unidadeId], references: [id])
+  name             String
+  description      String?
+  
+  // Intelligence Meta
+  baseCriteriaHash String?        // "Fingerprint" de riscos/posto
+  originGheId      String?        // ID do GHE de origem em caso de replicação
+  generationMethod String         @default("MANUAL") // MANUAL, AI_SUGGESTED, AUTO_GENERATED
+  
+  // Composition
+  compositions     GHEComposition[]
+  epiRequirements  EpiRequirement[]
+  
+  employmentHistory EmploymentHistory[] // Para rastreabilidade direta do trabalhador
+  
+  status           String         @default("ACTIVE")
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model GHEComposition {
+  id               String         @id @default(uuid())
+  gheId            String
+  ghe              GHE            @relation(fields: [gheId], references: [id])
+  
+  sectorId         String?
+  sector           Setor?         @relation(fields: [sectorId], references: [id])
+  postoId          String?
+  posto            PostoTrabalho? @relation(fields: [postoId], references: [id])
+  cargoId          String?
+  cargo            Cargo?         @relation(fields: [cargoId], references: [id])
+  
+  createdAt        DateTime       @default(now())
+}
+
+model RiskExposure {
+  id               String         @id @default(uuid())
+  riskId           String
+  risk             RiskInventory  @relation(fields: [riskId], references: [id])
+  
+  // Target of exposure
+  sectorId         String?
+  sector           Setor?         @relation(fields: [sectorId], references: [id])
+  postoId          String?
+  posto            PostoTrabalho? @relation(fields: [postoId], references: [id])
+  cargoId          String?
+  cargo            Cargo?         @relation(fields: [cargoId], references: [id])
+  
+  // Exposure details
+  intensity        String?
+  frequency        String?
+  
+  // NR-01 Risk Matrix (Intelligence)
+  severity         Int?           // 1 to 5
+  probability      Int?           // 1 to 5
+  controlMeasures  Json?          // Array of control measure IDs or strings
+  
+  createdAt        DateTime       @default(now())
+}
+
+model ServicoAplicado {
+  id                 String         @id @default(uuid())
+  servicoCatalogoId  String
+  servicoCatalogo    ServicoCatalogo @relation(fields: [servicoCatalogoId], references: [id])
+  
+  targetType         String         // UNIT, SECTOR, WORKSTATION, ROLE, GHE
+  targetId           String         // UUID of the target
+  
+  rules              Json?          // { mandatory: true, frequencyMonths: 12, etc }
+  
+  status             String         @default("ACTIVE")
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+}
+
+// --- EMPLOYEE MODELS (OP-4) ---
+
+model Employee {
+  id               String         @id @default(uuid())
+  empresaClienteId String
+  empresaCliente   EmpresaCliente @relation(fields: [empresaClienteId], references: [id])
+  
+  // Identification
+  name             String
+  cpf              String         @unique
+  rg               String?
+  birthDate        DateTime?
+  gender           String?        // M, F, OTHER
+  pis              String?
+  
+  // Employment
+  admissionDate    DateTime
+  registrationId   String?        // Matrícula
+  linkType         String         @default("CLT") // CLT, ESTAGIARIO, TERCEIRO, TEMPORARIO
+  status           String         @default("ACTIVE") // ACTIVE, AFASTADO, DISCONNECTED
+  
+  // History Relation
+  history          EmploymentHistory[]
+  epiDeliveries    EpiDelivery[]
+  operationalEvents OperationalEvent[]
+  injuries          OccupationInjury[]
+  examExecutions    ExamExecution[]
+  
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model EmploymentHistory {
+  id               String         @id @default(uuid())
+  employeeId       String
+  employee         Employee       @relation(fields: [employeeId], references: [id])
+  
+  startDate        DateTime
+  endDate          DateTime?      // Se nulo, é a ocupação atual
+  
+  // Operational Link
+  unidadeId        String
+  postoId          String
+  cargoId          String
+  gheId            String?
+  ghe              GHE?           @relation(fields: [gheId], references: [id])
+  
+  changeReason     String?        // ADMISSION, PROMOTION, TRANSFER, CHANGE_RISK
+  authorId         String
+  
+  createdAt        DateTime       @default(now())
+}
+
+// --- TECHNICAL CHAIN MODELS (OP-6) ---
+
+model RiskInventory {
+  id               String         @id @default(uuid())
+  unidadeId        String?        // Referência à unidade se for risco local
+  
+  type             String         // FISICO, QUIMICO, BIOLOGICO, ERGONOMICO, ACIDENTE
+  agent            String         // Ex: Ruído, Poeira, Postura
+  source           String?        // Fonte Geradora
+  
+  exposures        RiskExposure[]
+  
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+// --- EPI MODELS (OP-8) ---
+
+model EpiCatalog {
+  id               String         @id @default(uuid())
+  name             String
+  ca               String         @unique // Certificado de Aprovação
+  manufacturer     String?
+  protectionType   String?
+  caValidity       DateTime?
+  lifeDays         Int?           // Vida útil estimada em dias
+  
+  requirements     EpiRequirement[]
+  deliveries       EpiDelivery[]
+  
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model EpiRequirement {
+  id               String         @id @default(uuid())
+  gheId            String
+  ghe              GHE            @relation(fields: [gheId], references: [id])
+  epiId            String
+  epiCatalog       EpiCatalog     @relation(fields: [epiId], references: [id])
+  
+  mandatory        Boolean        @default(true)
+  
+  createdAt        DateTime       @default(now())
+}
+
+model EpiDelivery {
+  id               String         @id @default(uuid())
+  employeeId       String
+  employee         Employee       @relation(fields: [employeeId], references: [id])
+  epiId            String
+  epiCatalog       EpiCatalog     @relation(fields: [epiId], references: [id])
+  
+  deliveryDate     DateTime       @default(now())
+  expiryDate       DateTime?
+  signatureData    String?        // Hash ou Base64 da assinatura
+  authorId         String
+  
+  createdAt        DateTime       @default(now())
+}
+
+// --- OPERATIONAL EXECUTION MODELS (OP-5) ---
+
+model OperationalEvent {
+  id               String         @id @default(uuid())
+  type             String         // ASO, EPI_DELIVERY, TRAINING, RISK_ASSESSMENT
+  
+  employeeId       String?
+  employee         Employee?      @relation(fields: [employeeId], references: [id])
+  
+  unidadeId        String?
+  gheId            String?
+  
+  eventDate        DateTime       @default(now())
+  authorId         String
+  
+  metadata         Json?          // Detalhes específicos do tipo de evento
+  status           String         @default("COMPLETED") // PENDING, COMPLETED, CANCELLED
+  
+  consumptions     EventConsumption[]
+  
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+model ExamExecution {
+  id               String              @id @default(uuid())
+  employeeId       String
+  employee         Employee            @relation(fields: [employeeId], references: [id])
+  asoId            String?             // Null if independent
+  
+  examCode         String              // e.g., eSocial_0281
+  examName         String
+  origin           String              @default("PCMSO") // PCMSO, RISK, AD_HOC
+  
+  status           ExamExecutionStatus @default(PENDING)
+  result           String?             // NORMAL, ALTERADO, ESTAVEL
+  
+  requestedAt      DateTime            @default(now())
+  conductedAt      DateTime?           // Clinical execution
+  completedAt      DateTime?           // Result validation
+  
+  authorId         String
+  validUntil       DateTime?
+  
+  attachments      String[]            // URLs/IDs for laudos
+  
+  consumptions     EventConsumption[]  // Linking back to billing
+  
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+}
+
+model EventConsumption {
+  id                   String         @id @default(uuid())
+  operationalEventId   String
+  operationalEvent     OperationalEvent @relation(fields: [operationalEventId], references: [id])
+  
+  servicoCatalogoId    String
+  servicoCatalogo      ServicoCatalogo @relation(fields: [servicoCatalogoId], references: [id])
+  
+  quantity             Int            @default(1)
+  unitPrice            Decimal        @db.Decimal(10, 2)
+  totalPrice           Decimal        @db.Decimal(10, 2)
+  
+  invoiceItemId        String?        // Vinculado quando faturado
+  
+  examExecutions       ExamExecution[]
+  
+  createdAt            DateTime       @default(now())
+}
+
+model OccupationInjury {
+  id               String         @id @default(uuid())
+  employeeId       String
+  employee         Employee       @relation(fields: [employeeId], references: [id])
+  
+  occurrenceDate   DateTime
+  type             String         // TYPICAL, TRAJETO, DISEASE
+  severity         String         // LEVE, MODERADA, GRAVE, OBITO
+  
+  // eSocial S-2210 specific
+  catNumber        String?        @unique
+  cid              String?
+  bodyPart         String?
+  agent            String?
+  
+  description      String?
+  authorId         String
+  
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+// --- DOCUMENT ENGINE MODELS (OP-6) ---
+
+model Document {
+  id               String         @id @default(uuid())
+  type             String         // PGR, PCMSO, LTCAT, PPP, ASO, AET, PGRSS, FICHA_EPI, CERTIFICADO_TREINAMENTO
+  scope            String         // COMPANY, ESTABLISHMENT, SECTOR, WORKER
+  targetId         String         // ID da empresa, unidade, setor ou trabalhador
+  
+  currentVersionId String?        @unique
+  currentVersion   DocumentVersion? @relation("CurrentVersion", fields: [currentVersionId], references: [id])
+  
+  status           String         @default("DRAFT") // DRAFT, ACTIVE, SUPERSEDED, CANCELLED
+  
+  versions         DocumentVersion[] @relation("DocumentVersions")
+  
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model DocumentVersion {
+  id               String         @id @default(uuid())
+  documentId       String
+  document         Document       @relation("DocumentVersions", fields: [documentId], references: [id])
+  
+  version          Int            // 1, 2, 3...
+  generatedBy      String         // SYSTEM_AUTO, USER_MANUAL, AI_ASSISTED
+  
+  generatedFromEventId String?
+  
+  contentSnapshot  Json           // JSON estruturado do documento
+  
+  validFrom        DateTime       @default(now())
+  validUntil       DateTime?      // null se ainda ativo
+  
+  authorId         String
+  signatureData    String?        // hash, certificado digital
+  pdfUrl           String?        // documento assinado
+  
+  sources          DocumentSource[]
+  currentForDocument Document?    @relation("CurrentVersion")
+  
+  createdAt        DateTime       @default(now())
+}
+
+model DocumentSource {
+  id                   String         @id @default(uuid())
+  documentVersionId    String
+  documentVersion      DocumentVersion @relation(fields: [documentVersionId], references: [id])
+  
+  sourceType           String         // GHE, RISK, EVENT, WORKSTATION, EMPLOYEE, SECTOR
+  sourceId             String
+  metadata             Json?          // Detalhes da contribuição
+  
+  createdAt            DateTime       @default(now())
+}
+
+// --- INTELLIGENCE INSIGHTS (LAYER 8) ---
+
+model IAInsight {
+  id              String   @id @default(uuid())
+  entityType      String   // GHE, DOCUMENT, RISK, FINANCIAL
+  entityId        String
+  
+  suggestion      String
+  analysis        String?
+  explanation     String?
+  confidence      Decimal? @db.Decimal(5, 2)
+  
+  status          String   @default("PENDING") // PENDING, ACCEPTED, REJECTED
+  appliedVersionId String?  // ID da versão do documento onde foi aplicado
+  
+  createdAt       DateTime @default(now())
+}
+

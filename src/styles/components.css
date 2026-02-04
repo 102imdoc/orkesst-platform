@@ -1,0 +1,121 @@
+/* 
+  💎 COMPONENT LIBRARY - ORKESST ALL IN ONE
+  Reusable UI patterns for premium SST
+*/
+
+/* Buttons */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+  border: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary-glow {
+  background: var(--grad-royal);
+  color: white;
+  box-shadow: var(--shadow-glow-blue);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary-glow:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+}
+
+.btn-secondary-glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  backdrop-filter: var(--glass-blur);
+}
+
+.btn-secondary-glass:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-glass-bright);
+  color: white;
+}
+
+/* Status Badges (Forensic Style) */
+.pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-xs);
+  font-size: 0.6rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.pill-success { 
+  background: rgba(52, 211, 153, 0.1); 
+  color: var(--success); 
+  border-color: rgba(52, 211, 153, 0.2); 
+  box-shadow: 0 0 15px rgba(52, 211, 153, 0.1);
+}
+.pill-warning { 
+  background: rgba(251, 191, 36, 0.1); 
+  color: var(--warning); 
+  border-color: rgba(251, 191, 36, 0.2); 
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.1);
+}
+.pill-error { 
+  background: rgba(248, 113, 113, 0.1); 
+  color: var(--error); 
+  border-color: rgba(248, 113, 113, 0.2); 
+  box-shadow: 0 0 15px rgba(248, 113, 113, 0.1);
+}
+
+/* Typography Helpers */
+.gradient-text {
+  background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.gradient-text-royal {
+  background: var(--grad-royal);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.label-caps {
+  font-size: 0.6rem;
+  font-weight: 900;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  display: block;
+}
+
+/* Effects & Surfaces */
+.shadow-glow { box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.03); }
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-premium);
+}
+
+.glass-panel-bright {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-glass-bright);
+}

@@ -1,0 +1,25 @@
+{
+  "app": {
+    "[project]/src/app/demo/aso-vencido/page": [],
+    "[project]/src/app/demo/auditoria/page": [],
+    "[project]/src/app/demo/clinic/page": [],
+    "[project]/src/app/demo/company/page": [],
+    "[project]/src/app/demo/employee/page": [],
+    "[project]/src/app/demo/epi-correcao/page": [],
+    "[project]/src/app/demo/epi-falha/page": [],
+    "[project]/src/app/demo/epi-mitigando/page": [],
+    "[project]/src/app/demo/exame-complementar/page": [],
+    "[project]/src/app/demo/executivo/page": [],
+    "[project]/src/app/demo/finops/page": [],
+    "[project]/src/app/demo/impacto-financeiro/page": [],
+    "[project]/src/app/demo/ppp/page": [],
+    "[project]/src/app/demo/risco-novo/page": [],
+    "[project]/src/app/demo/riscos-futuros/page": [],
+    "[project]/src/app/landing/page": [],
+    "[project]/src/app/login/page": [],
+    "[project]/src/app/page": []
+  },
+  "appUsingSizeAdjust": false,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

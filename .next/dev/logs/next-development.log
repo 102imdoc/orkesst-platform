@@ -1,0 +1,1240 @@
+[00:00:01.342] Server  WARN    ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:01.424] Server  LOG     ✓ Ready in 1268ms
+[00:00:03.607] Server  LOG     [PRISMA_MOCK] Initializing global mockStore...
+[00:00:03.983] Server  ERROR   [Middleware] Acesso negado: Rota protegida /api/operational/companies/company-preview/risk-forecast sem sessão.
+[00:00:03.988] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[00:00:04.159] Browser ERROR   Failed to fetch forecast {}
+[00:01:04.397] Server  LOG     ✓ Compiled in 8ms
+[00:01:28.788] Server  LOG     ✓ Compiled in 1ms
+[00:02:16.175] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[00:02:16.859] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[00:02:57.237] Server  LOG     🎬 [ScenarioService] Loading Act: ACT_2_NOISE_92DB for company-preview
+[00:02:57.241] Server  ERROR   [PRISMA_MOCK] findUnique(riskinventory) NOT FOUND for query: "{\"id\":\"risk-ruido\"}"
+[00:02:57.275] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[00:03:14.475] Server  LOG     🎬 [ScenarioService] Loading Act: ACT_1_ASO_EXPIRED for company-preview
+[00:03:14.476] Server  ERROR   [PRISMA_MOCK] findUnique(ghe) NOT FOUND for query: "{\"id\":\"ghe-adm\"}"
+[00:03:14.502] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[00:26:42.177] Server  ERROR   [Middleware] Acesso negado: Rota protegida /operational/employees sem sessão.
+[01:07:12.937] Server  LOG       Reload env: .env
+[01:07:23.885] Server  WARN    ⚠ Fast Refresh had to perform a full reload when ./src/contexts/BrandingContext.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[01:07:23.933] Server  LOG     ✓ Compiled in 7ms
+[01:07:24.303] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:07:26.063] Server  LOG     ✓ Compiled in 1ms
+[01:07:38.248] Server  LOG     ✓ Compiled in 1ms
+[01:08:14.400] Server  LOG     ✓ Compiled in 11ms
+[01:08:49.094] Server  LOG     ✓ Compiled in 4ms
+[01:09:18.437] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:09:18.666] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:09:48.062] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:09:48.248] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:09:49.522] Server  LOG     ✓ Compiled in 84ms
+[01:09:49.955] Server  ERROR   ⨯ ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[01:09:50.081] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.082] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.208] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.340] Browser ERROR   uncaughtError: Error: ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[01:09:50.406] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.406] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.444] Browser ERROR   uncaughtError: Error: ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[01:09:50.516] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.517] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.517] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.652] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.653] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.654] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.654] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:50.654] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:58.366] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:58.383] Server  ERROR   ⨯ ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[01:09:58.528] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:58.541] Browser ERROR   uncaughtError: Error: ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[01:09:58.803] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:58.803] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:58.803] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:58.803] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:58.803] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:09:58.803] Browser ERROR   A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/landing" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="pt-BR">
+                          <body
+                            className="antialiased"
+-                           style={{overflow-x:"hidden",overflow-y:"hidden"}}
+                          >
+                  ...
+
+[01:09:58.803] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:58.803] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:58.804] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:09:58.804] Browser ERROR   ./src/app/demo/employee/page.tsx:4:1
+Module not found: Can't resolve '../../components/LivePreviewShell'
+  2 |
+  3 | import React from 'react';
+> 4 | import { LivePreviewShell } from '../../components/LivePreviewShell';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 | import { Shield, FileText, CheckCircle2 } from 'lucide-react';
+  6 |
+  7 | export default function EmployeeDemoPage() {
+
+Import traces:
+  Client Component Browser:
+    ./src/app/demo/employee/page.tsx [Client Component Browser]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/demo/employee/page.tsx [Client Component SSR]
+    ./src/app/demo/employee/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+[01:10:07.474] Server  LOG     ✓ Compiled in 46ms
+[01:10:07.754] Server  ERROR   ⨯ ReferenceError: CheckCircle2 is not defined
+[01:10:07.961] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:10:08.277] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:10:08.277] Browser ERROR   uncaughtError: ReferenceError: CheckCircle2 is not defined
+[01:10:21.610] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[01:10:21.660] Server  LOG     ✓ Compiled in 20ms
+[01:10:21.827] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:10:21.986] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:10:34.524] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:10:34.525] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:10:34.693] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:11:08.041] Browser LOG     📡 [DemoProvider] Active Scenario Updated: clinic
+[01:11:08.041] Browser LOG     [2;38;2;124;124;124m%s[0m 📡 [DemoProvider] Active Scenario Updated: clinic
+[01:11:34.460] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:11:34.494] Browser LOG     📡 [DemoProvider] Active Scenario Updated: company
+[01:11:34.501] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:11:58.148] Browser LOG     📡 [DemoProvider] Active Scenario Updated: finops
+[01:13:49.490] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:13:49.552] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:13:49.722] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:15:30.888] Browser LOG     📡 [DemoProvider] Active Scenario Updated: clinic
+[01:15:30.888] Browser LOG     [2;38;2;124;124;124m%s[0m 📡 [DemoProvider] Active Scenario Updated: clinic
+[01:15:34.728] Browser LOG     📡 [DemoProvider] Active Scenario Updated: executivo
+[01:15:36.415] Server  LOG     ✓ Compiled in 5ms
+[01:15:38.763] Browser LOG     📡 [DemoProvider] Active Scenario Updated: aso-vencido
+[01:15:39.978] Browser LOG     📡 [DemoProvider] Active Scenario Updated: risco-novo
+[01:15:40.995] Browser LOG     📡 [DemoProvider] Active Scenario Updated: epi-mitigando
+[01:15:41.947] Browser LOG     📡 [DemoProvider] Active Scenario Updated: epi-falha
+[01:15:42.966] Browser LOG     📡 [DemoProvider] Active Scenario Updated: epi-correcao
+[01:15:44.231] Browser LOG     📡 [DemoProvider] Active Scenario Updated: exame-complementar
+[01:15:45.207] Browser LOG     📡 [DemoProvider] Active Scenario Updated: impacto-financeiro
+[01:15:46.328] Browser LOG     📡 [DemoProvider] Active Scenario Updated: riscos-futuros
+[01:15:47.225] Browser LOG     📡 [DemoProvider] Active Scenario Updated: auditoria
+[01:15:55.210] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:15:55.413] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:15:58.539] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:15:58.563] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:15:58.574] Browser LOG     📡 [DemoProvider] Active Scenario Updated: company
+[01:15:58.574] Browser LOG     [2;38;2;124;124;124m%s[0m 📡 [DemoProvider] Active Scenario Updated: company
+[01:16:05.112] Browser LOG     📡 [DemoProvider] Active Scenario Updated: executivo
+[01:16:07.303] Browser LOG     📡 [DemoProvider] Active Scenario Updated: aso-vencido
+[01:16:08.165] Browser LOG     📡 [DemoProvider] Active Scenario Updated: risco-novo
+[01:16:09.103] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:16:09.248] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:16:12.358] Browser LOG     📡 [DemoProvider] Active Scenario Updated: finops
+[01:16:12.358] Browser LOG     [2;38;2;124;124;124m%s[0m 📡 [DemoProvider] Active Scenario Updated: finops
+[01:16:17.375] Browser LOG     📡 [DemoProvider] Active Scenario Updated: executivo
+[01:16:22.422] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:16:22.576] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:16:24.800] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:16:24.811] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:16:24.893] Browser LOG     📡 [DemoProvider] Active Scenario Updated: company
+[01:16:24.893] Browser LOG     [2;38;2;124;124;124m%s[0m 📡 [DemoProvider] Active Scenario Updated: company
+[01:16:27.571] Browser LOG     📡 [DemoProvider] Active Scenario Updated: ppp
+[01:16:29.499] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:16:29.645] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:16:31.898] Browser LOG     📡 [DemoProvider] Active Scenario Updated: clinic
+[01:16:31.898] Browser LOG     [2;38;2;124;124;124m%s[0m 📡 [DemoProvider] Active Scenario Updated: clinic
+[01:16:36.353] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:16:36.365] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:16:36.441] Browser LOG     📡 [DemoProvider] Active Scenario Updated: company
+[01:16:38.943] Browser LOG     📡 [DemoProvider] Active Scenario Updated: clinic
+[01:17:02.596] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:17:02.607] Server  LOG     [RiskForecastService] Generating forecast for company company-preview...
+[01:17:02.671] Browser LOG     📡 [DemoProvider] Active Scenario Updated: company
+[01:17:06.472] Browser LOG     📡 [DemoProvider] Active Scenario Updated: finops
+[01:17:25.283] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:18:19.079] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:18:19.242] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:18:23.848] Server  LOG     ✓ Compiled in 12ms
+[01:18:38.182] Browser LOG     [PRISMA_MOCK] Initializing global mockStore...
+[01:18:38.328] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:18:52.413] Browser LOG     📡 [DemoProvider] Active Scenario Updated: clinic
+[01:18:52.413] Browser LOG     [2;38;2;124;124;124m%s[0m 📡 [DemoProvider] Active Scenario Updated: clinic
+[01:19:54.432] Server  LOG     ✓ Compiled in 1ms
+[01:20:27.434] Server  LOG     ✓ Compiled in 22ms
+[01:20:27.559] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.559] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.559] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.559] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.559] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.559] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.559] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.559] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.572] Server  LOG     ✓ Compiled in 34ms
+[01:20:27.673] Browser ERROR   ./src/lib/prisma.ts:189:70
+Parsing ecmascript source code failed
+  187 | // Singleton pattern for the mock store in development
+  188 | if (!globalForPrisma.mockStore) {
+> 189 |     console.log("\n--- 2. Orkesst Copilot (CP-1 a CP-7) ---");global mockStore...');
+      |                                                                      ^^^^^^^^^
+  190 |     globalForPrisma.mockStore = initialMockStore;
+  191 | } else {
+  192 |     // [Phase 55] Sync new keys added during development (HMR)
+
+Expected ';', '}' or <eof>
+
+Import traces:
+  Client Component Browser:
+    ./src/lib/prisma.ts [Client Component Browser]
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/lib/prisma.ts [Client Component SSR]
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.673] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.673] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.674] Browser ERROR   ./src/lib/prisma.ts:189:70
+Parsing ecmascript source code failed
+  187 | // Singleton pattern for the mock store in development
+  188 | if (!globalForPrisma.mockStore) {
+> 189 |     console.log("\n--- 2. Orkesst Copilot (CP-1 a CP-7) ---");global mockStore...');
+      |                                                                      ^^^^^^^^^
+  190 |     globalForPrisma.mockStore = initialMockStore;
+  191 | } else {
+  192 |     // [Phase 55] Sync new keys added during development (HMR)
+
+Expected ';', '}' or <eof>
+
+Import traces:
+  Client Component Browser:
+    ./src/lib/prisma.ts [Client Component Browser]
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/lib/prisma.ts [Client Component SSR]
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.674] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.674] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.675] Browser ERROR   ./src/lib/prisma.ts:189:70
+Parsing ecmascript source code failed
+  187 | // Singleton pattern for the mock store in development
+  188 | if (!globalForPrisma.mockStore) {
+> 189 |     console.log("\n--- 2. Orkesst Copilot (CP-1 a CP-7) ---");global mockStore...');
+      |                                                                      ^^^^^^^^^
+  190 |     globalForPrisma.mockStore = initialMockStore;
+  191 | } else {
+  192 |     // [Phase 55] Sync new keys added during development (HMR)
+
+Expected ';', '}' or <eof>
+
+Import traces:
+  Client Component Browser:
+    ./src/lib/prisma.ts [Client Component Browser]
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/lib/prisma.ts [Client Component SSR]
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.675] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.675] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.677] Browser ERROR   ./src/lib/prisma.ts:189:70
+Parsing ecmascript source code failed
+  187 | // Singleton pattern for the mock store in development
+  188 | if (!globalForPrisma.mockStore) {
+> 189 |     console.log("\n--- 2. Orkesst Copilot (CP-1 a CP-7) ---");global mockStore...');
+      |                                                                      ^^^^^^^^^
+  190 |     globalForPrisma.mockStore = initialMockStore;
+  191 | } else {
+  192 |     // [Phase 55] Sync new keys added during development (HMR)
+
+Expected ';', '}' or <eof>
+
+Import traces:
+  Client Component Browser:
+    ./src/lib/prisma.ts [Client Component Browser]
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/lib/prisma.ts [Client Component SSR]
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.677] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-client] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:27.677] Browser ERROR   ./src/domains/tenant/branding.service.ts:1:1
+Export default doesn't exist in target module
+> 1 | import prisma from '@/lib/prisma';
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | export interface BrandingConfig {
+  4 |     name: string;
+
+The export default was not found in module [project]/src/lib/prisma.ts [app-ssr] (ecmascript).
+The module has no exports at all.
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/domains/tenant/branding.service.ts [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Client Component Browser]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/domains/tenant/branding.service.ts [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Client Component SSR]
+    ./src/contexts/BrandingContext.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+[01:20:44.657] Server  LOG     ✓ Compiled in 26ms
+[01:20:47.229] Server  LOG     ✓ Compiled in 5ms
+[01:21:39.215] Server  LOG     ✓ Compiled in 15ms
+[01:21:41.579] Server  WARN    ⚠ Fast Refresh had to perform a full reload when ./src/contexts/BrandingContext.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[01:21:41.580] Server  WARN    ⚠ Fast Refresh had to perform a full reload when ./src/contexts/BrandingContext.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[01:21:41.580] Server  WARN    ⚠ Fast Refresh had to perform a full reload when ./src/contexts/BrandingContext.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[01:21:41.581] Server  WARN    ⚠ Fast Refresh had to perform a full reload when ./src/contexts/BrandingContext.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+[01:21:41.644] Server  LOG     ✓ Compiled in 5ms
+[01:21:42.359] Browser LOG     [PRISMA_MOCK] Initializing global mockStore (Orkesst)...
+[01:21:42.389] Browser LOG     [PRISMA_MOCK] Initializing global mockStore (Orkesst)...
+[01:21:42.405] Browser LOG     [PRISMA_MOCK] Initializing global mockStore (Orkesst)...
+[01:21:42.554] Browser LOG     [PRISMA_MOCK] Initializing global mockStore (Orkesst)...
+[01:21:42.554] Browser LOG     📡 [DemoProvider] Active Scenario Updated: clinic
+[01:21:42.619] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:23:45.626] Server  LOG     ✓ Compiled in 16ms
+[01:23:49.712] Server  LOG     ✓ Compiled in 15ms
+[01:24:21.860] Server  LOG     ✓ Compiled in 4ms
+[01:26:38.308] Server  LOG     ✓ Compiled in 6ms
+[01:26:57.901] Browser LOG     📡 [DemoProvider] Active Scenario Updated: exame-complementar
+[01:27:02.409] Server  LOG     ✓ Compiled in 507ms
+[01:27:09.054] Server  LOG     ✓ Compiled in 6ms
+[01:27:12.332] Server  LOG     ✓ Compiled in 12ms
+[01:27:15.167] Browser LOG     📡 [DemoProvider] Active Scenario Updated: epi-mitigando
+[01:27:40.239] Browser LOG     [PRISMA_MOCK] Initializing global mockStore (Orkesst)...
+[01:27:40.404] Browser LOG     📡 [DemoProvider] Active Scenario Updated: employee
+[01:32:10.838] Server  LOG     ✓ Compiled in 10ms
+[01:32:24.216] Server  LOG     ✓ Compiled in 3ms

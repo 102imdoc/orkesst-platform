@@ -1,0 +1,11 @@
+
+- [ ] **Phase 12: Knowledge Engineering & AI Engine (RAG)**
+    - [ ] **Ingestion Engine (Cortex)**
+        - [ ] Implement `DocumentProcessor` (Text normalization & Chunking).
+        - [ ] Create `VectorStore` (In-Memory/Mock for dev stability).
+    - [ ] **Reasoning Core**
+        - [ ] Implement `RAGService` (Retrieve Augmented Generation).
+        - [ ] Integrate OpenAI/LLM API (via Gateway or Mock).
+    - [ ] **Integration**
+        - [ ] Connect `CausalAnalysisService` to RAG (Real insights).
+        - [ ] Visual "AI Reasoning Trace" in Dashboard.
